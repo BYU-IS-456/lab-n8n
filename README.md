@@ -2,10 +2,11 @@
 
 Your repo for the n8n lab. The instructions are at **<https://www.is456.com/labs/n8n.html>**.
 
-There is no code to install. You build two workflows in n8n on your own laptop, export them, and save them here.
+There is no code to install. `docker compose up` starts n8n on your own laptop. You build two workflows in it, export them, and save them here.
 
 | File | What it is |
 |---|---|
+| `compose.yaml` | Starts n8n in Docker: `docker compose up`, then open <http://localhost:5678> |
 | `observations.md` | Your answers |
 | `workflows/triage-by-rules.json` | Your exported rules workflow, from Part 5 |
 | `workflows/triage-by-agent.json` | Your exported agent workflow, from Part 5 |

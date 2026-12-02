@@ -1,0 +1,25 @@
+# Starts n8n on your laptop for this lab.
+#
+#   docker compose up      start it (leave the terminal open; Ctrl+C stops it)
+#   docker compose down    remove the stopped container (your work is kept)
+#
+# Then open http://localhost:5678
+
+services:
+  n8n:
+    # Pinned so everyone sees the same screens the lab page describes.
+    image: docker.n8n.io/n8nio/n8n:3.4.2
+    ports:
+      # Only your own laptop can reach it, not the network you're on.
+      - "127.0.0.1:5678:5678"
+    volumes:
+      # n8n's data (workflows, your account, credentials) lives in a Docker
+      # volume, so it survives when the container is removed.
+      - n8n_data:/home/node/.n8n
+    extra_hosts:
+      # Lets n8n reach Ollama on your laptop as host.docker.internal.
+      # Docker Desktop already defines this name; Linux needs this line.
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  n8n_data:
