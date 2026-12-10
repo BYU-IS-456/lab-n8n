@@ -8,7 +8,7 @@
 services:
   n8n:
     # Pinned so everyone sees the same screens the lab page describes.
-    image: docker.n8n.io/n8nio/n8n:3.4.2
+    image: docker.n8n.io/n8nio/n8n:3.5.6
     ports:
       # Only your own laptop can reach it, not the network you're on.
       - "127.0.0.1:5678:5678"
